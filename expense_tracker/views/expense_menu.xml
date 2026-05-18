@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_expense_root"
+              name="Expenses"
+              sequence="50"/>
+
+    <menuitem id="menu_my_expenses"
+              name="My Expenses"
+              parent="menu_expense_root"
+              action="action_expense_claim"
+              sequence="1"/>
+
+    <menuitem id="menu_expense_manager"
+              name="Management"
+              parent="menu_expense_root"
+              sequence="2"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_all_expenses"
+              name="All Expenses"
+              parent="menu_expense_manager"
+              action="action_expense_claim_manager"
+              sequence="1"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_expense_config"
+              name="Configuration"
+              parent="menu_expense_root"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_expense_categories"
+              name="Categories"
+              parent="menu_expense_config"
+              action="action_expense_category"
+              sequence="1"
+              groups="base.group_system"/>
+</odoo>

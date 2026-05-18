@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_expense_claim_form" model="ir.ui.view">
+        <field name="name">expense.claim.form</field>
+        <field name="model">expense.claim</field>
+        <field name="arch" type="xml">
+            <form string="Expense Claim">
+                <header>
+                    <button name="action_submit"
+                            string="Submit for Approval"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-success"
+                            groups="base.group_system"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-danger"
+                            groups="base.group_system"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_mark_paid"
+                            string="Mark as Paid"
+                            type="object"
+                            class="btn-primary"
+                            groups="base.group_system"
+                            invisible="state != 'approved'"/>
+                    <button name="action_reset_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state != 'rejected'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Expense Details">
+                            <field name="employee_name" readonly="state != 'draft'"/>
+                            <field name="department" readonly="state != 'draft'"/>
+                            <field name="category_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Review Info">
+                            <field name="manager_id" invisible="state in ['draft', 'submitted']"/>
+                            <field name="review_date" invisible="state in ['draft', 'submitted']"/>
+                            <field name="days_pending" invisible="state != 'submitted'"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"
+                               placeholder="Describe the purpose of this expense..."
+                               readonly="state != 'draft'"/>
+                    </group>
+                    <group string="Manager Review Note" invisible="state in ['draft', 'submitted']">
+                        <field name="review_note" nolabel="1"/>
+                    </group>
+                    <group string="Receipt">
+                        <field name="receipt_file" widget="binary"
+                               filename="receipt_filename"
+                               readonly="state != 'draft'"/>
+                        <field name="receipt_filename" invisible="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_expense_claim_list" model="ir.ui.view">
+        <field name="name">expense.claim.list</field>
+        <field name="model">expense.claim</field>
+        <field name="arch" type="xml">
+            <tree string="Expense Claims"
+                  decoration-warning="state == 'submitted'"
+                  decoration-success="state in ['approved', 'paid']"
+                  decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="employee_name"/>
+                <field name="department"/>
+                <field name="category_id"/>
+                <field name="date"/>
+                <field name="amount" sum="Total Amount"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state in ['approved', 'paid']"
+                       decoration-danger="state == 'rejected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_expense_claim_kanban" model="ir.ui.view">
+        <field name="name">expense.claim.kanban</field>
+        <field name="model">expense.claim</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="employee_name"/>
+                <field name="amount"/>
+                <field name="category_id"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <span><field name="employee_name"/></span><br/>
+                                    <span class="text-muted"><field name="category_id"/></span>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <span class="oe_kanban_bottom_left">
+                                        <strong>EUR <field name="amount"/></strong>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_expense_claim_search" model="ir.ui.view">
+        <field name="name">expense.claim.search</field>
+        <field name="model">expense.claim</field>
+        <field name="arch" type="xml">
+            <search string="Search Expenses">
+                <field name="name" string="Reference"/>
+                <field name="employee_name"/>
+                <field name="category_id"/>
+                <filter name="filter_my_expenses" string="My Expenses"
+                        domain="[('create_uid', '=', uid)]"/>        
+                <filter name="filter_pending" string="Pending Approval"
+                        domain="[('state', '=', 'submitted')]"/>
+                <filter name="filter_approved" string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_category" string="Category"
+                            context="{'group_by': 'category_id'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_expense_claim" model="ir.actions.act_window">
+        <field name="name">Expense Claims</field>
+        <field name="res_model">expense.claim</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_expense_claim_search"/>
+    </record>
+
+    <record id="action_expense_claim_manager" model="ir.actions.act_window">
+        <field name="name">All Expense Claims</field>
+        <field name="res_model">expense.claim</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_expense_claim_search"/>
+    </record>
+
+    <record id="action_expense_category" model="ir.actions.act_window">
+        <field name="name">Expense Categories</field>
+        <field name="res_model">expense.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

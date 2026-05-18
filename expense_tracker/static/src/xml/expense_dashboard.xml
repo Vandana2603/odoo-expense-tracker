@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!--
+        OWL (Odoo Web Library) component template for the expense dashboard.
+
+        OWL is Odoo's custom reactive frontend framework (similar to Vue/React).
+        Templates use t-* directives for reactivity and loops.
+        The component class in expense_dashboard.js registers this template.
+    -->
+    <t t-name="expense_tracker.Dashboard">
+        <div class="o_expense_dashboard">
+
+            <!-- Loading state -->
+            <t t-if="state.loading">
+                <div class="o_expense_loading">
+                    <div class="spinner-border text-primary" role="status"/>
+                    <p>Loading dashboard...</p>
+                </div>
+            </t>
+
+            <!-- Error state -->
+            <t t-elif="state.error">
+                <div class="alert alert-danger m-3">
+                    <strong>Error loading dashboard:</strong>
+                    <span t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- Main dashboard content -->
+            <t t-else="">
+                <div class="o_expense_dashboard_header">
+                    <h2>Expense Dashboard</h2>
+                    <button class="btn btn-sm btn-outline-secondary"
+                            t-on-click="loadData">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <!-- KPI Cards row -->
+                <div class="o_expense_kpi_row">
+                    <t t-foreach="kpiCards" t-as="card" t-key="card.label">
+                        <div class="o_expense_kpi_card" t-att-class="card.colorClass">
+                            <div class="o_kpi_value" t-esc="card.value"/>
+                            <div class="o_kpi_label" t-esc="card.label"/>
+                            <div class="o_kpi_amount">
+                                €<t t-esc="formatAmount(card.amount)"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Charts row -->
+                <div class="o_expense_charts_row">
+
+                    <!-- Monthly bar chart -->
+                    <div class="o_expense_chart_card">
+                        <h5>Monthly Approved Expenses (€)</h5>
+                        <div class="o_bar_chart">
+                            <t t-foreach="state.data.monthly_data" t-as="m" t-key="m.month">
+                                <div class="o_bar_item">
+                                    <div class="o_bar_fill"
+                                         t-att-style="'height:' + getBarHeight(m.total) + '%'">
+                                        <span class="o_bar_tooltip">
+                                            €<t t-esc="formatAmount(m.total)"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_bar_label" t-esc="monthLabel(m.month)"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Top categories -->
+                    <div class="o_expense_chart_card">
+                        <h5>Top Categories by Spend</h5>
+                        <t t-if="state.data.category_data.length === 0">
+                            <p class="text-muted">No approved expenses yet.</p>
+                        </t>
+                        <t t-else="">
+                            <div class="o_category_list">
+                                <t t-foreach="state.data.category_data"
+                                   t-as="cat"
+                                   t-key="cat.name">
+                                    <div class="o_category_item">
+                                        <span class="o_category_name" t-esc="cat.name"/>
+                                        <div class="o_category_bar_wrap">
+                                            <div class="o_category_bar"
+                                                 t-att-style="'width:' + getCategoryWidth(cat.total) + '%'"/>
+                                        </div>
+                                        <span class="o_category_amount">
+                                            €<t t-esc="formatAmount(cat.total)"/>
+                                        </span>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Quick actions -->
+                <div class="o_expense_quick_actions">
+                    <button class="btn btn-primary"
+                            t-on-click="newExpense">
+                        + New Expense
+                    </button>
+                    <button class="btn btn-outline-warning"
+                            t-on-click="viewPending">
+                        View Pending (<t t-esc="state.data.state_counts.submitted || 0"/>)
+                    </button>
+                </div>
+
+            </t>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,223 @@
+/* Expense Tracker — Dashboard Styles */
+
+.o_expense_dashboard {
+    padding: 24px;
+    background: #f8f9fa;
+    min-height: 100%;
+}
+
+.o_expense_dashboard_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.o_expense_dashboard_header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Loading */
+.o_expense_loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    gap: 16px;
+    color: #6c757d;
+}
+
+/* KPI Cards */
+.o_expense_kpi_row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_expense_kpi_card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-left: 4px solid #dee2e6;
+    transition: transform 0.15s ease;
+}
+
+.o_expense_kpi_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.o_kpi_warning  { border-left-color: #f39c12; }
+.o_kpi_success  { border-left-color: #27ae60; }
+.o_kpi_info     { border-left-color: #2980b9; }
+.o_kpi_danger   { border-left-color: #e74c3c; }
+
+.o_kpi_value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.o_kpi_label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    margin: 4px 0;
+}
+
+.o_kpi_amount {
+    font-size: 14px;
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Charts row */
+.o_expense_charts_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_expense_chart_card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.o_expense_chart_card h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Bar chart */
+.o_bar_chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 140px;
+    padding-bottom: 24px;
+    position: relative;
+}
+
+.o_bar_item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.o_bar_fill {
+    width: 100%;
+    background: #714b67;
+    border-radius: 3px 3px 0 0;
+    min-height: 2px;
+    position: relative;
+    transition: height 0.3s ease;
+    cursor: pointer;
+}
+
+.o_bar_fill:hover {
+    background: #875a7b;
+}
+
+.o_bar_tooltip {
+    display: none;
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c3e50;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.o_bar_fill:hover .o_bar_tooltip {
+    display: block;
+}
+
+.o_bar_label {
+    font-size: 10px;
+    color: #6c757d;
+    margin-top: 4px;
+    position: absolute;
+    bottom: 0;
+}
+
+/* Category bars */
+.o_category_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.o_category_item {
+    display: grid;
+    grid-template-columns: 140px 1fr 80px;
+    align-items: center;
+    gap: 10px;
+}
+
+.o_category_name {
+    font-size: 13px;
+    color: #495057;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_category_bar_wrap {
+    background: #f0f0f0;
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.o_category_bar {
+    height: 100%;
+    background: #714b67;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.o_category_amount {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: right;
+}
+
+/* Quick actions */
+.o_expense_quick_actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .o_expense_kpi_row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .o_expense_charts_row {
+        grid-template-columns: 1fr;
+    }
+}
